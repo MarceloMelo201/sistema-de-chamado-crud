@@ -24,5 +24,4 @@ public class Chamado {
     private Status status;
 
 
-
 }

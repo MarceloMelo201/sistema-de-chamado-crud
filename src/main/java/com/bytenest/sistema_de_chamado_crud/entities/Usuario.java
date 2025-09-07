@@ -4,6 +4,8 @@ import com.bytenest.sistema_de_chamado_crud.enums.Cargo;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Builder
@@ -24,5 +26,6 @@ public class Usuario {
     private String email;
 
     private Cargo cargo;
+
 
 }
