@@ -1,7 +1,15 @@
 package com.bytenest.sistema_de_chamado_crud.repositories;
 
 import com.bytenest.sistema_de_chamado_crud.entities.Chamado;
+import com.bytenest.sistema_de_chamado_crud.enums.Status;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import java.util.List;
+import java.util.Optional;
+
 public interface ChamadoRepository extends JpaRepository<Chamado, Long> {
+
+    Optional<Chamado> findByStatus(Status status);
+    List<Chamado> findByTituloContainingIgnoreCase(String titulo);
+
 }
