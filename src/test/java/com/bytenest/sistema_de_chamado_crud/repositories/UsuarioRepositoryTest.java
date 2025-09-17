@@ -1,6 +1,6 @@
 package com.bytenest.sistema_de_chamado_crud.repositories;
 
-import com.bytenest.sistema_de_chamado_crud.dtos.UsuarioDto;
+import com.bytenest.sistema_de_chamado_crud.dtos.usuario.UsuarioCreateDto;
 import com.bytenest.sistema_de_chamado_crud.entities.Usuario;
 import com.bytenest.sistema_de_chamado_crud.enums.Cargo;
 
@@ -30,7 +30,7 @@ class UsuarioRepositoryTest {
     @Test
     @DisplayName("Sucesso ao achar usuário pelo email.")
     void findByEmail() {
-        Usuario usuarioTestEmail = criarUsuario(new UsuarioDto("Marcelo", "login@test.com", Cargo.USUARIO));
+        Usuario usuarioTestEmail = criarUsuario(new UsuarioCreateDto("Marcelo", "login@test.com", Cargo.USUARIO));
 
         Optional<Usuario> usuarioEncontrado = usuarioRepository.findByEmail(usuarioTestEmail.getEmail());
         assertThat(usuarioEncontrado.isPresent()).isTrue();
@@ -41,13 +41,13 @@ class UsuarioRepositoryTest {
     @Test
     @DisplayName("Sucesso ao achar usuários contendo nome informado.")
     void findByNomeContainingIgnoreCase() {
-        UsuarioDto dtoTestNome1 = new UsuarioDto("Marcelinho", "teste1234@test.com", Cargo.USUARIO);
-        UsuarioDto dtoTestNome2 = new UsuarioDto("Marcelo", "login123@test.com.br", Cargo.USUARIO);
-        UsuarioDto dtoTestNome3 = new UsuarioDto("Marcos", "loginMarcos123@test.com", Cargo.USUARIO);
+        UsuarioCreateDto dtoTestNome1 = new UsuarioCreateDto("Marcelinho", "teste1234@test.com", Cargo.USUARIO);
+        UsuarioCreateDto dtoTestNome2 = new UsuarioCreateDto("Marcelo", "login123@test.com.br", Cargo.USUARIO);
+        UsuarioCreateDto dtoTestNome3 = new UsuarioCreateDto("Marcos", "loginMarcos123@test.com", Cargo.USUARIO);
 
-        List<UsuarioDto> lista = List.of(dtoTestNome1, dtoTestNome2, dtoTestNome3);
+        List<UsuarioCreateDto> lista = List.of(dtoTestNome1, dtoTestNome2, dtoTestNome3);
 
-        for (UsuarioDto u: lista){
+        for (UsuarioCreateDto u: lista){
            Usuario usuario = criarUsuario(u);
         }
 
@@ -59,7 +59,7 @@ class UsuarioRepositoryTest {
         assertThat(listaUsuarios.isEmpty()).isFalse();
     }
 
-    private Usuario criarUsuario(UsuarioDto dto){
+    private Usuario criarUsuario(UsuarioCreateDto dto){
         Usuario usuario = Usuario.builder()
                 .nome(dto.nome())
                 .email(dto.email())

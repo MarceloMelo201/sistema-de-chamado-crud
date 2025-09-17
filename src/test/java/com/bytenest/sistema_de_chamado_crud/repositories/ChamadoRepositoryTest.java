@@ -1,10 +1,11 @@
 package com.bytenest.sistema_de_chamado_crud.repositories;
 
-import com.bytenest.sistema_de_chamado_crud.dtos.ChamadoDto;
-import com.bytenest.sistema_de_chamado_crud.dtos.UsuarioDto;
+import com.bytenest.sistema_de_chamado_crud.dtos.chamado.ChamadoCreateDto;
+import com.bytenest.sistema_de_chamado_crud.dtos.usuario.UsuarioCreateDto;
 import com.bytenest.sistema_de_chamado_crud.entities.Chamado;
 import com.bytenest.sistema_de_chamado_crud.entities.Usuario;
 import com.bytenest.sistema_de_chamado_crud.enums.Cargo;
+import com.bytenest.sistema_de_chamado_crud.enums.Prioridade;
 import com.bytenest.sistema_de_chamado_crud.enums.Status;
 import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.DisplayName;
@@ -13,12 +14,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.test.context.ActiveProfiles;
 
-import javax.sound.midi.Soundbank;
 import java.util.List;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.*;
 
 @DataJpaTest
 @ActiveProfiles("test")
@@ -37,11 +36,11 @@ class ChamadoRepositoryTest {
     @Test
     @DisplayName("Sucesso ao achar chamado pelo status.")
     void findByStatus() {
-        Usuario usuario = criarUsuario(new UsuarioDto("Marcelo", "login@test.com", Cargo.USUARIO));
-        Chamado chamado = criarChamado(new ChamadoDto(
+        Usuario usuario = criarUsuario(new UsuarioCreateDto("Marcelo", "login@test.com", Cargo.USUARIO));
+        Chamado chamado = criarChamado(new ChamadoCreateDto(
                 "Problemas na impressora",
                 "Solicito suporte do TI para verificar problemas na impressora",
-                Status.ABERTO, usuario));
+                Prioridade.MEDIA, usuario));
 
         Optional<Chamado> chamadoEncontrado = chamadoRepository.findByStatus(chamado.getStatus());
         System.out.println(chamadoEncontrado.toString());
@@ -52,17 +51,17 @@ class ChamadoRepositoryTest {
     @Test
     @DisplayName("Sucesso ao achar chamado buscando pelo titulo.")
     void findByTituloContainingIgnoreCase() {
-        Usuario usuario = criarUsuario(new UsuarioDto("Marcos", "login123@test.com", Cargo.USUARIO));
-        Chamado chamado = criarChamado(new ChamadoDto(
+        Usuario usuario = criarUsuario(new UsuarioCreateDto("Marcos", "login123@test.com", Cargo.USUARIO));
+        Chamado chamado = criarChamado(new ChamadoCreateDto(
                 "Problemas na impressora",
                 "Solicito suporte do TI para verificar problemas na impressora",
-                Status.ABERTO, usuario));
+                Prioridade.MEDIA, usuario));
 
-        Usuario usuario2 = criarUsuario(new UsuarioDto("Marcos Junior", "loginJunior@test.com", Cargo.USUARIO));
-        Chamado chamado2 = criarChamado(new ChamadoDto(
+        Usuario usuario2 = criarUsuario(new UsuarioCreateDto("Marcos Junior", "loginJunior@test.com", Cargo.USUARIO));
+        Chamado chamado2 = criarChamado(new ChamadoCreateDto(
                 "Problemas no computador do RH",
                 "Solicito suporte do TI para verificar problema na computador do RH.",
-                Status.ABERTO, usuario));
+                Prioridade.MEDIA, usuario));
 
         List<Chamado> chamadoList = chamadoRepository.findByTituloContainingIgnoreCase("Probl");
 
@@ -71,7 +70,7 @@ class ChamadoRepositoryTest {
         }
     }
     
-    private Usuario criarUsuario(UsuarioDto dto){
+    private Usuario criarUsuario(UsuarioCreateDto dto){
         Usuario usuario = Usuario.builder()
                 .nome(dto.nome())
                 .email(dto.email())
@@ -82,11 +81,11 @@ class ChamadoRepositoryTest {
         return usuario;
     }
 
-    private Chamado criarChamado(ChamadoDto dto){
+    private Chamado criarChamado(ChamadoCreateDto dto){
         Chamado chamado = Chamado.builder()
                 .titulo(dto.titulo())
                 .descricao(dto.descricao())
-                .status(dto.status())
+                .prioridade(dto.prioridade())
                 .usuario(dto.usuario())
                 .build();
 

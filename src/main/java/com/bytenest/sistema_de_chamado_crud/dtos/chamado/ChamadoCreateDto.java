@@ -1,11 +1,12 @@
-package com.bytenest.sistema_de_chamado_crud.dtos;
+package com.bytenest.sistema_de_chamado_crud.dtos.chamado;
 
 import com.bytenest.sistema_de_chamado_crud.entities.Usuario;
+import com.bytenest.sistema_de_chamado_crud.enums.Prioridade;
 import com.bytenest.sistema_de_chamado_crud.enums.Status;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
-public record ChamadoDto(
+public record ChamadoCreateDto(
 
         @NotBlank
         String titulo,
@@ -14,7 +15,7 @@ public record ChamadoDto(
         String descricao,
 
         @NotNull
-        Status status,
+        Prioridade prioridade,
 
         @NotNull
         Usuario usuario
