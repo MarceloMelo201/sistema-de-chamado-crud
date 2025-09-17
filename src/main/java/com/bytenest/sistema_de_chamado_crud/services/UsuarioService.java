@@ -30,8 +30,8 @@ public class UsuarioService {
 
 
     @Transactional
-    public UsuarioResponseDto criarUsuario(UsuarioCreateDto dto){
-        if(usuarioRepository.existsByEmail(dto.email())){
+    public UsuarioResponseDto criarUsuario(UsuarioCreateDto dto) {
+        if (usuarioRepository.existsByEmail(dto.email())) {
             throw new EmailAlreadyExistsException();
         }
 
@@ -41,23 +41,23 @@ public class UsuarioService {
     }
 
 
-    public List<UsuarioResponseDto> buscarTodosOsUsuarios(){
+    public List<UsuarioResponseDto> buscarTodosOsUsuarios() {
         List<UsuarioResponseDto> usuarioList = usuarioRepository.findAll()
-                .stream().map(usuarioMapper:: paraResponse).toList();
+                .stream().map(usuarioMapper::paraResponse).toList();
 
         return usuarioList;
     }
 
 
-    public List<UsuarioResponseDto> buscarUsuariosPorNome(String nome){
+    public List<UsuarioResponseDto> buscarUsuariosPorNome(String nome) {
         List<UsuarioResponseDto> usuarioList = usuarioRepository.findByNomeContainingIgnoreCase(nome)
-                .stream().map(usuarioMapper:: paraResponse).toList();
+                .stream().map(usuarioMapper::paraResponse).toList();
 
         return usuarioList;
     }
 
 
-    public UsuarioResponseDto buscarUsuarioPorID(UUID id){
+    public UsuarioResponseDto buscarUsuarioPorID(UUID id) {
         Usuario usuario = usuarioRepository.findById(id)
                 .orElseThrow(UsuarioNotFoundException::new);
 
@@ -66,9 +66,9 @@ public class UsuarioService {
     }
 
 
-    public UsuarioResponseDto buscarUsuarioPorEmail(String email){
+    public UsuarioResponseDto buscarUsuarioPorEmail(String email) {
         Usuario usuario = usuarioRepository.findByEmail(email)
-            .orElseThrow(UsuarioNotFoundException::new);
+                .orElseThrow(UsuarioNotFoundException::new);
 
         UsuarioResponseDto usuarioResponse = usuarioMapper.paraResponse(usuario);
         return usuarioResponse;
@@ -76,13 +76,13 @@ public class UsuarioService {
 
 
     @Transactional
-    public UsuarioResponseDto atualizarUsuario(UsuarioUpdateDto dto, UUID id){
+    public UsuarioResponseDto atualizarUsuario(UsuarioUpdateDto dto, UUID id) {
         Usuario usuario = usuarioRepository.findById(id)
                 .orElseThrow(UsuarioNotFoundException::new);
 
         if (dto.nome() != null) usuario.setNome(dto.nome());
         if (dto.email() != null) usuario.setEmail(dto.email());
-        if(dto.cargo() != null) usuario.setCargo(dto.cargo());
+        if (dto.cargo() != null) usuario.setCargo(dto.cargo());
 
         usuarioRepository.save(usuario);
 
@@ -91,7 +91,7 @@ public class UsuarioService {
 
 
     @Transactional
-    public void deletarUsuarioPorId(UUID id){
+    public void deletarUsuarioPorId(UUID id) {
         Usuario usuario = usuarioRepository.findById(id)
                 .orElseThrow(UsuarioNotFoundException::new);
 

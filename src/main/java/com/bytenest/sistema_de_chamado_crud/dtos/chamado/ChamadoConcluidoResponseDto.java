@@ -24,5 +24,5 @@ public record ChamadoConcluidoResponseDto(
 
         @JsonFormat(pattern = "dd-MM-yyyy HH:mm:ss")
         LocalDateTime dataFechamento
-) {
+) implements ChamadoResponseDto {
 }
