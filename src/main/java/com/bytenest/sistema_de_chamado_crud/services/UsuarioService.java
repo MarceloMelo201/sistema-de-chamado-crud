@@ -4,6 +4,8 @@ import com.bytenest.sistema_de_chamado_crud.dtos.usuario.UsuarioCreateDto;
 import com.bytenest.sistema_de_chamado_crud.dtos.usuario.UsuarioResponseDto;
 import com.bytenest.sistema_de_chamado_crud.dtos.usuario.UsuarioUpdateDto;
 import com.bytenest.sistema_de_chamado_crud.entities.Usuario;
+import com.bytenest.sistema_de_chamado_crud.exceptions.EmailAlreadyExistsException;
+import com.bytenest.sistema_de_chamado_crud.exceptions.UsuarioNotFoundException;
 import com.bytenest.sistema_de_chamado_crud.mappers.UsuarioMapper;
 import com.bytenest.sistema_de_chamado_crud.repositories.UsuarioRepository;
 import jakarta.transaction.Transactional;
@@ -29,6 +31,10 @@ public class UsuarioService {
 
     @Transactional
     public UsuarioResponseDto criarUsuario(UsuarioCreateDto dto){
+        if(usuarioRepository.existsByEmail(dto.email())){
+            throw new EmailAlreadyExistsException();
+        }
+
         var usuario = usuarioMapper.paraEntidade(dto);
         usuarioRepository.save(usuario);
         return usuarioMapper.paraResponse(usuario);
@@ -51,26 +57,28 @@ public class UsuarioService {
     }
 
 
-    public Optional<UsuarioResponseDto> buscarUsuarioPorID(UUID id){
-        Optional<UsuarioResponseDto> usuario = usuarioRepository
-                .findById(id).map(usuarioMapper:: paraResponse);
+    public UsuarioResponseDto buscarUsuarioPorID(UUID id){
+        Usuario usuario = usuarioRepository.findById(id)
+                .orElseThrow(UsuarioNotFoundException::new);
 
-        return usuario;
+        UsuarioResponseDto usuarioResponse = usuarioMapper.paraResponse(usuario);
+        return usuarioResponse;
     }
 
 
-    public Optional<UsuarioResponseDto> buscarUsuarioPorEmail(String email){
-        Optional<UsuarioResponseDto> usuario = usuarioRepository
-                .findByEmail(email).map(usuarioMapper:: paraResponse);
+    public UsuarioResponseDto buscarUsuarioPorEmail(String email){
+        Usuario usuario = usuarioRepository.findByEmail(email)
+            .orElseThrow(UsuarioNotFoundException::new);
 
-        return usuario;
+        UsuarioResponseDto usuarioResponse = usuarioMapper.paraResponse(usuario);
+        return usuarioResponse;
     }
 
 
     @Transactional
     public UsuarioResponseDto atualizarUsuario(UsuarioUpdateDto dto, UUID id){
         Usuario usuario = usuarioRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Usuário não encontrado com id: "+ id));
+                .orElseThrow(UsuarioNotFoundException::new);
 
         if (dto.nome() != null) usuario.setNome(dto.nome());
         if (dto.email() != null) usuario.setEmail(dto.email());
@@ -85,7 +93,7 @@ public class UsuarioService {
     @Transactional
     public void deletarUsuarioPorId(UUID id){
         Usuario usuario = usuarioRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Usuário não encontrado com id: "+ id));
+                .orElseThrow(UsuarioNotFoundException::new);
 
         usuarioRepository.delete(usuario);
     }

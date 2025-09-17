@@ -59,6 +59,15 @@ class UsuarioRepositoryTest {
         assertThat(listaUsuarios.isEmpty()).isFalse();
     }
 
+    @Test
+    @DisplayName("Sucesso ao achar email procurado.")
+    void findEmailByEmail() {
+        UsuarioCreateDto dtoTestNome1 = new UsuarioCreateDto("teste", "teste12347@test.com", Cargo.USUARIO);
+        Usuario usuario = criarUsuario(dtoTestNome1);
+
+        assertThat(usuarioRepository.existsByEmail(usuario.getEmail())).isTrue();
+    }
+
     private Usuario criarUsuario(UsuarioCreateDto dto){
         Usuario usuario = Usuario.builder()
                 .nome(dto.nome())
