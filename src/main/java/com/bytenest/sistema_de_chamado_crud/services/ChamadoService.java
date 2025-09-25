@@ -4,6 +4,7 @@ import com.bytenest.sistema_de_chamado_crud.dtos.chamado.*;
 import com.bytenest.sistema_de_chamado_crud.entities.Chamado;
 import com.bytenest.sistema_de_chamado_crud.enums.Status;
 import com.bytenest.sistema_de_chamado_crud.exceptions.ChamadoNotFoundException;
+import com.bytenest.sistema_de_chamado_crud.exceptions.ResolucaoNotFoundException;
 import com.bytenest.sistema_de_chamado_crud.mappers.ChamadoMapper;
 import com.bytenest.sistema_de_chamado_crud.repositories.ChamadoRepository;
 import jakarta.transaction.Transactional;
@@ -47,11 +48,10 @@ public class ChamadoService {
     }
 
 
-    public ChamadoResponseDto buscarChamadoPorStatus(Status status) {
-        Chamado chamado = chamadoRepository
-                .findByStatus(status).orElseThrow(ChamadoNotFoundException::new);
+    public List<ChamadoResponseDto> buscarChamadoPorStatus(Status status) {
+        return chamadoRepository
+                .findByStatus(status).stream().map(chamadoMapper:: paraResponseAbertoOuFechado).toList();
 
-        return chamadoMapper.paraResponseAbertoOuFechado(chamado);
     }
 
 
@@ -75,7 +75,7 @@ public class ChamadoService {
 
         chamadoRepository.save(chamado);
 
-        return chamadoMapper.paraResponseAberto(chamado);
+        return chamadoMapper.paraResponseAbertoOuFechado(chamado);
     }
 
 
@@ -94,7 +94,7 @@ public class ChamadoService {
                 .findById(id).orElseThrow(ChamadoNotFoundException::new);
 
         if(dto.resolucao() == null){
-            throw  new IllegalArgumentException();
+            throw new ResolucaoNotFoundException();
         }
 
         chamado.setResolucao(dto.resolucao());

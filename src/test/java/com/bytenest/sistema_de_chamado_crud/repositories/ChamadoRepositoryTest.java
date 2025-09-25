@@ -42,7 +42,7 @@ class ChamadoRepositoryTest {
                 "Solicito suporte do TI para verificar problemas na impressora",
                 Prioridade.MEDIA, usuario));
 
-        Optional<Chamado> chamadoEncontrado = chamadoRepository.findByStatus(chamado.getStatus());
+        Optional<Chamado> chamadoEncontrado = chamadoRepository.findOneByStatus(chamado.getStatus());
         System.out.println(chamadoEncontrado.toString());
 
         assertThat(chamadoEncontrado.isPresent()).isTrue();

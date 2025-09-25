@@ -2,6 +2,7 @@ package com.bytenest.sistema_de_chamado_crud.infra;
 
 import com.bytenest.sistema_de_chamado_crud.exceptions.ChamadoNotFoundException;
 import com.bytenest.sistema_de_chamado_crud.exceptions.EmailAlreadyExistsException;
+import com.bytenest.sistema_de_chamado_crud.exceptions.ResolucaoNotFoundException;
 import com.bytenest.sistema_de_chamado_crud.exceptions.UsuarioNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -10,15 +11,16 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
-import static org.hibernate.internal.util.collections.CollectionHelper.listOf;
 
 @ControllerAdvice
 public class RestExceptionHandler extends ResponseEntityExceptionHandler {
 
     @ExceptionHandler({
             UsuarioNotFoundException.class,
-            ChamadoNotFoundException.class}
+            ChamadoNotFoundException.class,
+            ResolucaoNotFoundException.class}
     )
     private ResponseEntity<RestApiError> notFoundHandler(RuntimeException exception){
 
@@ -26,7 +28,7 @@ public class RestExceptionHandler extends ResponseEntityExceptionHandler {
                 .timeStamp(LocalDateTime.now())
                 .codigo(HttpStatus.NOT_FOUND.value())
                 .status(HttpStatus.NOT_FOUND)
-                .erros(listOf(exception.getMessage()))
+                .erros(List.of(exception.getMessage()))
                 .build();
         return new ResponseEntity<>(restApiError, HttpStatus.NOT_FOUND);
     }
@@ -39,8 +41,19 @@ public class RestExceptionHandler extends ResponseEntityExceptionHandler {
                 .timeStamp(LocalDateTime.now())
                 .codigo(HttpStatus.CONFLICT.value())
                 .status(HttpStatus.CONFLICT)
-                .erros(listOf(exception.getMessage()))
+                .erros(List.of(exception.getMessage()))
                 .build();
         return new ResponseEntity<>(restApiError, HttpStatus.CONFLICT);
+    }
+
+    @ExceptionHandler(Exception.class)
+    private ResponseEntity<RestApiError> genericHandler(Exception exception){
+        RestApiError restApiError = RestApiError.builder()
+                .timeStamp(LocalDateTime.now())
+                .codigo(HttpStatus.INTERNAL_SERVER_ERROR.value())
+                .status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .erros(List.of("Ocorreu um erro inesperado."))
+                .build();
+        return new ResponseEntity<>(restApiError, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 }

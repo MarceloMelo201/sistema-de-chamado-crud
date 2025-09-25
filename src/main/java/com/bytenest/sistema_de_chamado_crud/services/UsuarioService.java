@@ -13,7 +13,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -57,7 +56,7 @@ public class UsuarioService {
     }
 
 
-    public UsuarioResponseDto buscarUsuarioPorID(UUID id) {
+    public UsuarioResponseDto buscarUsuarioPorId(UUID id) {
         Usuario usuario = usuarioRepository.findById(id)
                 .orElseThrow(UsuarioNotFoundException::new);
 
@@ -76,7 +75,7 @@ public class UsuarioService {
 
 
     @Transactional
-    public UsuarioResponseDto atualizarUsuario(UsuarioUpdateDto dto, UUID id) {
+    public UsuarioResponseDto atualizarUsuario(UUID id, UsuarioUpdateDto dto) {
         Usuario usuario = usuarioRepository.findById(id)
                 .orElseThrow(UsuarioNotFoundException::new);
 
