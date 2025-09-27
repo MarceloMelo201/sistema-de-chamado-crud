@@ -11,7 +11,7 @@ import java.util.Optional;
 @Repository
 public interface ChamadoRepository extends JpaRepository<Chamado, Long> {
 
-    List<Chamado> findByStatus(Status status);
+    List<Chamado> findAllByStatus(Status status);
     Optional<Chamado> findOneByStatus(Status status);
     List<Chamado> findByTituloContainingIgnoreCase(String titulo);
 

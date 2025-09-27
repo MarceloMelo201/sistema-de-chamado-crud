@@ -83,9 +83,7 @@ public class UsuarioService {
         if (dto.email() != null) usuario.setEmail(dto.email());
         if (dto.cargo() != null) usuario.setCargo(dto.cargo());
 
-        usuarioRepository.save(usuario);
-
-        return usuarioMapper.paraResponse(usuario);
+        return usuarioMapper.paraResponse(usuarioRepository.save(usuario));
     }
 
 

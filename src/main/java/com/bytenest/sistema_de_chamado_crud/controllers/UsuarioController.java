@@ -18,7 +18,11 @@ import java.util.UUID;
 public class UsuarioController {
 
     @Autowired
-    UsuarioService usuarioService;
+    private final UsuarioService usuarioService;
+
+    public UsuarioController(UsuarioService usuarioService) {
+        this.usuarioService = usuarioService;
+    }
 
     @PostMapping
     public ResponseEntity<?> criarUsuario(@Valid @RequestBody UsuarioCreateDto createDto) {
@@ -41,7 +45,7 @@ public class UsuarioController {
     }
 
     @GetMapping("/email/{email}")
-    public ResponseEntity<UsuarioResponseDto> buscarTodosOsUsuariosPorEmail(@RequestParam String email) {
+    public ResponseEntity<UsuarioResponseDto> buscarTodosOsUsuariosPorEmail(@PathVariable String email) {
         return ResponseEntity.status(HttpStatus.OK).body(usuarioService.buscarUsuarioPorEmail(email));
     }
 

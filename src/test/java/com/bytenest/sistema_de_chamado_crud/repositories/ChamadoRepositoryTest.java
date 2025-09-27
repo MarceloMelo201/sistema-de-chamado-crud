@@ -35,7 +35,7 @@ class ChamadoRepositoryTest {
 
     @Test
     @DisplayName("Sucesso ao achar chamado pelo status.")
-    void findByStatus() {
+    void findAllByStatus() {
         Usuario usuario = criarUsuario(new UsuarioCreateDto("Marcelo", "login@test.com", Cargo.USUARIO));
         Chamado chamado = criarChamado(new ChamadoCreateDto(
                 "Problemas na impressora",

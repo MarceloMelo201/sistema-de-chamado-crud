@@ -6,9 +6,11 @@ import com.bytenest.sistema_de_chamado_crud.dtos.chamado.ChamadoCreateDto;
 import com.bytenest.sistema_de_chamado_crud.dtos.chamado.ChamadoResponseDto;
 import com.bytenest.sistema_de_chamado_crud.entities.Chamado;
 import com.bytenest.sistema_de_chamado_crud.enums.Status;
+import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
 
+@Component
 public class ChamadoMapper {
 
     public Chamado paraEntidadeCreate(ChamadoCreateDto dto) {

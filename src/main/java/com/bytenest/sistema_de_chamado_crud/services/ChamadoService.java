@@ -50,8 +50,7 @@ public class ChamadoService {
 
     public List<ChamadoResponseDto> buscarChamadoPorStatus(Status status) {
         return chamadoRepository
-                .findByStatus(status).stream().map(chamadoMapper:: paraResponseAbertoOuFechado).toList();
-
+                .findAllByStatus(status).stream().map(chamadoMapper::paraResponseAbertoOuFechado).toList();
     }
 
 
@@ -64,36 +63,25 @@ public class ChamadoService {
 
 
     @Transactional
-    public ChamadoResponseDto atualizarChamado(Long id, ChamadoUpdateDto dto){
+    public ChamadoResponseDto atualizarChamado(Long id, ChamadoUpdateDto dto) {
         Chamado chamado = chamadoRepository
                 .findById(id).orElseThrow(ChamadoNotFoundException::new);
 
-        if(dto.titulo() != null) chamado.setTitulo(dto.titulo());
-        if(dto.descricao() != null) chamado.setDescricao(dto.descricao());
-        if(dto.prioridade() != null) chamado.setPrioridade(dto.prioridade());
-        if(dto.status() != null) chamado.setStatus(dto.status());
+        if (dto.titulo() != null) chamado.setTitulo(dto.titulo());
+        if (dto.descricao() != null) chamado.setDescricao(dto.descricao());
+        if (dto.prioridade() != null) chamado.setPrioridade(dto.prioridade());
+        if (dto.status() != null) chamado.setStatus(dto.status());
 
-        chamadoRepository.save(chamado);
-
-        return chamadoMapper.paraResponseAbertoOuFechado(chamado);
+        return chamadoMapper.paraResponseAbertoOuFechado(chamadoRepository.save(chamado));
     }
 
 
     @Transactional
-    public void deletarChamado(Long id){
+    public ChamadoConcluidoResponseDto encerrarChamado(Long id, ChamadoUpdateDto dto) {
         Chamado chamado = chamadoRepository
                 .findById(id).orElseThrow(ChamadoNotFoundException::new);
 
-        chamadoRepository.delete(chamado);
-    }
-
-
-    @Transactional
-    public ChamadoConcluidoResponseDto encerrarChamado(Long id, ChamadoUpdateDto dto){
-        Chamado chamado = chamadoRepository
-                .findById(id).orElseThrow(ChamadoNotFoundException::new);
-
-        if(dto.resolucao() == null){
+        if (dto.resolucao() == null) {
             throw new ResolucaoNotFoundException();
         }
 
@@ -104,4 +92,12 @@ public class ChamadoService {
         return chamadoMapper.paraResponseConcluido(chamadoRepository.save(chamado));
     }
 
+
+    @Transactional
+    public void deletarChamado(Long id) {
+        Chamado chamado = chamadoRepository
+                .findById(id).orElseThrow(ChamadoNotFoundException::new);
+
+        chamadoRepository.delete(chamado);
+    }
 }
