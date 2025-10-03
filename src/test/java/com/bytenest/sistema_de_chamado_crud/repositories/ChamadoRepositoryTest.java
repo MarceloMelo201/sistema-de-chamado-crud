@@ -40,7 +40,7 @@ class ChamadoRepositoryTest {
         Chamado chamado = criarChamado(new ChamadoCreateDto(
                 "Problemas na impressora",
                 "Solicito suporte do TI para verificar problemas na impressora",
-                Prioridade.MEDIA, usuario));
+                Prioridade.MEDIA, usuario.getId()));
 
         Optional<Chamado> chamadoEncontrado = chamadoRepository.findOneByStatus(chamado.getStatus());
         System.out.println(chamadoEncontrado.toString());
@@ -55,13 +55,13 @@ class ChamadoRepositoryTest {
         Chamado chamado = criarChamado(new ChamadoCreateDto(
                 "Problemas na impressora",
                 "Solicito suporte do TI para verificar problemas na impressora",
-                Prioridade.MEDIA, usuario));
+                Prioridade.MEDIA, usuario.getId()));
 
         Usuario usuario2 = criarUsuario(new UsuarioCreateDto("Marcos Junior", "loginJunior@test.com", Cargo.USUARIO));
         Chamado chamado2 = criarChamado(new ChamadoCreateDto(
                 "Problemas no computador do RH",
                 "Solicito suporte do TI para verificar problema na computador do RH.",
-                Prioridade.MEDIA, usuario));
+                Prioridade.MEDIA, usuario.getId()));
 
         List<Chamado> chamadoList = chamadoRepository.findByTituloContainingIgnoreCase("Probl");
 
@@ -82,11 +82,12 @@ class ChamadoRepositoryTest {
     }
 
     private Chamado criarChamado(ChamadoCreateDto dto){
+        var usuario = usuarioRepository.findById(dto.usuarioId()).orElseThrow();
         Chamado chamado = Chamado.builder()
                 .titulo(dto.titulo())
                 .descricao(dto.descricao())
                 .prioridade(dto.prioridade())
-                .usuario(dto.usuario())
+                .usuario(usuario)
                 .build();
 
         this.entityManager.persist(chamado);

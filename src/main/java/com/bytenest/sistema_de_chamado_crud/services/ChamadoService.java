@@ -2,11 +2,14 @@ package com.bytenest.sistema_de_chamado_crud.services;
 
 import com.bytenest.sistema_de_chamado_crud.dtos.chamado.*;
 import com.bytenest.sistema_de_chamado_crud.entities.Chamado;
+import com.bytenest.sistema_de_chamado_crud.entities.Usuario;
 import com.bytenest.sistema_de_chamado_crud.enums.Status;
 import com.bytenest.sistema_de_chamado_crud.exceptions.ChamadoNotFoundException;
 import com.bytenest.sistema_de_chamado_crud.exceptions.ResolucaoNotFoundException;
+import com.bytenest.sistema_de_chamado_crud.exceptions.UsuarioNotFoundException;
 import com.bytenest.sistema_de_chamado_crud.mappers.ChamadoMapper;
 import com.bytenest.sistema_de_chamado_crud.repositories.ChamadoRepository;
+import com.bytenest.sistema_de_chamado_crud.repositories.UsuarioRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -19,17 +22,22 @@ public class ChamadoService {
 
     private final ChamadoRepository chamadoRepository;
     private final ChamadoMapper chamadoMapper;
+    private final UsuarioRepository usuarioRepository;
 
     @Autowired
-    public ChamadoService(ChamadoRepository chamadoRepository, ChamadoMapper chamadoMapper) {
+    public ChamadoService(ChamadoRepository chamadoRepository, ChamadoMapper chamadoMapper, UsuarioRepository usuarioRepository) {
         this.chamadoRepository = chamadoRepository;
         this.chamadoMapper = chamadoMapper;
+        this.usuarioRepository = usuarioRepository;
     }
 
 
     @Transactional
     public ChamadoAbertoResponseDto criarChamado(ChamadoCreateDto dto) {
-        var chamado = chamadoMapper.paraEntidadeCreate(dto);
+        Usuario usuario = usuarioRepository.findById(dto.usuarioId())
+                .orElseThrow(UsuarioNotFoundException::new);
+
+        var chamado = chamadoMapper.paraEntidadeCreate(dto, usuario);
         return chamadoMapper.paraResponseAberto(chamadoRepository.save(chamado));
     }
 

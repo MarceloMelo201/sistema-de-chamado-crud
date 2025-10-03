@@ -55,6 +55,11 @@ class UsuarioServiceTest {
             verify(usuarioRepository, times(1)).save(usuario);
 
         }
+
+        @Test
+        @DisplayName("Deve lançar exceção quando o erro ocorre.")
+        void deveLancarExcecaoQuandoOErroOcorre() {
+        }
     }
 
 }

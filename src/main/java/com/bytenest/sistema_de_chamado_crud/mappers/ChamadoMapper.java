@@ -5,7 +5,10 @@ import com.bytenest.sistema_de_chamado_crud.dtos.chamado.ChamadoConcluidoRespons
 import com.bytenest.sistema_de_chamado_crud.dtos.chamado.ChamadoCreateDto;
 import com.bytenest.sistema_de_chamado_crud.dtos.chamado.ChamadoResponseDto;
 import com.bytenest.sistema_de_chamado_crud.entities.Chamado;
+import com.bytenest.sistema_de_chamado_crud.entities.Usuario;
 import com.bytenest.sistema_de_chamado_crud.enums.Status;
+import com.bytenest.sistema_de_chamado_crud.services.UsuarioService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
@@ -13,7 +16,15 @@ import java.time.LocalDateTime;
 @Component
 public class ChamadoMapper {
 
-    public Chamado paraEntidadeCreate(ChamadoCreateDto dto) {
+    @Autowired
+    private final UsuarioService usuarioService;
+
+    public ChamadoMapper(UsuarioService usuarioService) {
+        this.usuarioService = usuarioService;
+
+    }
+
+    public Chamado paraEntidadeCreate(ChamadoCreateDto dto, Usuario usuario) {
         Chamado chamado = Chamado
                 .builder()
                 .titulo(dto.titulo())
@@ -21,6 +32,7 @@ public class ChamadoMapper {
                 .status(Status.ABERTO)
                 .prioridade(dto.prioridade())
                 .dataAbertura(LocalDateTime.now())
+                .usuario(usuario)
                 .build();
 
         return chamado;

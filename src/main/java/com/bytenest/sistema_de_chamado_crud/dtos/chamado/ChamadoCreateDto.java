@@ -6,6 +6,8 @@ import com.bytenest.sistema_de_chamado_crud.enums.Status;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
+import java.util.UUID;
+
 public record ChamadoCreateDto(
 
         @NotBlank
@@ -18,6 +20,5 @@ public record ChamadoCreateDto(
         Prioridade prioridade,
 
         @NotNull
-        Usuario usuario
-) {
-}
+        UUID usuarioId
+) {}
