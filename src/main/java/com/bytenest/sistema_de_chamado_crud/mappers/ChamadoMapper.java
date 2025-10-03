@@ -96,7 +96,7 @@ public class ChamadoMapper {
             return dto;
         }
 
-        throw new IllegalArgumentException(STR."Status do chamado desconhecido: .\{chamado.getStatus()}");
+        throw new IllegalArgumentException("Status do chamado desconhecido: " + chamado.getStatus());
     }
 
 
